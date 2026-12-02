@@ -146,9 +146,14 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .brand-txt { display: none; }
-  .pp-top-in { gap: 8px; }
-  .pp-nav a { font-size: 13px; }
+  /* En-tête sur deux lignes : marque + actions, puis la navigation sur toute la largeur
+     (sur une seule ligne, « Checklist » était coupé et les liens suivants invisibles). */
+  :root { --head-h: 98px; }
+  .pp-top-in { flex-wrap: wrap; height: auto; gap: 0 8px; }
+  .pp-brand { height: 56px; }
+  .pp-nav + .pp-actions { margin-left: auto; }
+  .pp-nav { order: 3; flex: 1 0 100%; margin: 0 -8px; padding: 0 0 8px; justify-content: space-between; }
+  .pp-nav a { font-size: 13.5px; padding: 6px 8px; }
   .doc { padding-top: 24px; }
   .doc h2 { margin-top: 40px; padding-top: 20px; }
   .doc table { font-size: 13px; }
