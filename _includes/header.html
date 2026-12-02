@@ -1,0 +1,24 @@
+<header class="pp-top">
+  <div class="wrap pp-top-in">
+    <a class="pp-brand brand" href="{{ base }}/">
+      <img class="brand-img" src="/assets/images/tmb.png" alt="" width="34" height="34" />
+      <span class="brand-txt"><span class="brand-eyebrow">Team Coudoux</span><span class="brand-title">Roadbook TMB</span></span>
+    </a>
+    <nav class="pp-nav" aria-label="{{ tx.nav_label }}">
+      <a href="{{ base }}/"{% if ref == 'home' %} aria-current="page"{% endif %}>{{ tx.nav_roadbook }}</a>
+      <a href="{{ base }}/#bilan-du-tmb-juin-2026">{{ tx.nav_bilan }}</a>
+      <a href="{{ base }}/checklist.html"{% if ref == 'checklist' %} aria-current="page"{% endif %}>{{ tx.nav_checklist }}</a>
+      <a href="{{ base }}/hebergements.html"{% if ref == 'hebergements' %} aria-current="page"{% endif %}>{{ tx.nav_hebergements }}</a>
+    </nav>
+    <div class="pp-actions">
+      <span class="tmb-offline" data-tmb-offline title="{{ tx.offline_title }}" hidden>{{ tx.offline }}</span>
+      <button class="pp-ib" type="button" data-pp-cmdk>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <kbd class="pp-kbd">Ctrl K</kbd>
+      </button>
+      <button class="pp-ib" type="button" data-pp-settings>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

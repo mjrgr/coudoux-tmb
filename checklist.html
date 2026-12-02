@@ -1,531 +1,76 @@
 <!DOCTYPE html>
+<!-- Page statique (sans front matter) : elle prime sur checklist.md pour l'adresse /checklist.html.
+     Habillage commun dans _includes/ (header, footer, checklist-toolbar) : à garder synchronisé à la main
+     avec cette page ; les traductions en/es/it passent, elles, par _layouts/checklist.html. -->
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- podpacer-kit : à placer dans <head>, avant les feuilles de style. Applique le thème partagé avant
+     l'affichage (évite le flash). Copie conforme dans chaque site (source : mjrgr/assets/kit/head.html). -->
+<script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|;\s*)pp_prefs=([^;]*)/),o=m?JSON.parse(decodeURIComponent(m[1])):JSON.parse(localStorage.getItem('pp_prefs')||'{}');if(o&&/^(auto|dark|light)$/.test(o.theme))t=o.theme;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
 <title>Checklist TMB — Tour du Mont Blanc (5 jours)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Checklist matériel du Tour du Mont-Blanc en 5 jours en refuges (Team Coudoux) : à cocher, progression enregistrée, export PDF." />
+<link rel="canonical" href="https://tmb.podpacer.cc/checklist.html" />
+<meta name="theme-color" content="#14181c" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="alternate" hreflang="fr" href="https://tmb.podpacer.cc/checklist.html" />
+<link rel="alternate" hreflang="en" href="https://tmb.podpacer.cc/en/checklist.html" />
+<link rel="alternate" hreflang="es" href="https://tmb.podpacer.cc/es/checklist.html" />
+<link rel="alternate" hreflang="it" href="https://tmb.podpacer.cc/it/checklist.html" />
+<link rel="alternate" hreflang="x-default" href="https://tmb.podpacer.cc/checklist.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/assets/kit/podpacer-kit.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+<link rel="stylesheet" href="/assets/css/checklist.css" />
 <script>
-  // Apply theme ASAP to avoid FOUC
-  (function() {
-    try {
-      const saved = localStorage.getItem('tmb-theme');
-      const theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch (e) { /* default to dark */ }
-  })();
+  document.documentElement.classList.add('js');
+  // Contexte pour podpacer-kit et site.js (équivalent statique de _includes/head.html)
+  window.PP_SITE = {
+    id: 'tmb', lang: 'fr', ref: 'checklist', base: '',
+    urls: { fr: '/checklist.html', en: '/en/checklist.html', es: '/es/checklist.html', it: '/it/checklist.html' },
+    t: { grp_pages: 'Pages', grp_stages: 'Étapes', grp_lodging: 'Hébergements', nav_roadbook: 'Roadbook', nav_bilan: 'Bilan',
+         nav_checklist: 'Checklist', nav_hebergements: 'Hébergements', cmd_print: 'Imprimer / PDF', cmd_print_hint: 'Enregistrer la checklist en PDF',
+         cmd_checklist_hint: 'Liste de matériel à cocher', cmd_lodging_hint: 'Refuges, gîtes et hôtels', cmd_roadbook_hint: 'Plan, étapes et bilan',
+         cmd_bilan_hint: 'Le TMB réel, photos' },
+    langUrl: function (l) { return this.urls[l] || null; },
+    commands: function () { return window.TMB && TMB.commands ? TMB.commands() : []; }
+  };
 </script>
-<style>
-  /* ============ DARK THEME (default) ============ */
-  :root,
-  [data-theme="dark"] {
-    --bg: #14181c;
-    --bg-2: #1c2228;
-    --paper: #1a1f25;
-    --ink: #f2ede0;          /* blanc cassé chaud — plus clair */
-    --ink-soft: #c4bfb0;
-    --ink-mute: #847e6f;
-    --line: #2c333b;
-    --line-soft: #232a31;
-    --glacier: #6fb3d6;
-    --glacier-soft: rgba(111, 179, 214, 0.12);
-    --accent: #dc4f4f;       /* rouge alpin — nouveau */
-    --accent-soft: rgba(220, 79, 79, 0.13);
-    --pine: #8db38a;
-    --done: #cdc7b8;         /* gris désaturé chaud — proche blanc */
-    --shadow: 0 1px 0 rgba(0,0,0,0.2), 0 16px 40px -20px rgba(0,0,0,0.6);
-    --check-on-fill: var(--bg);
-    --radius: 14px;
-  }
-
-  /* ============ LIGHT THEME ============ */
-  [data-theme="light"] {
-    --bg: #f4f1ea;
-    --bg-2: #ebe6db;
-    --paper: #fbf8f1;
-    --ink: #1e2a32;
-    --ink-soft: #4a5862;
-    --ink-mute: #7c8a93;
-    --line: #d8d1c1;
-    --line-soft: #e7e0d0;
-    --glacier: #3b6b86;
-    --glacier-soft: rgba(59, 107, 134, 0.12);
-    --accent: #c83a3a;       /* rouge alpin profond sur fond clair */
-    --accent-soft: rgba(200, 58, 58, 0.10);
-    --pine: #3f5d3e;
-    --done: #a39d8e;
-    --shadow: 0 1px 0 rgba(30,42,50,0.04), 0 12px 32px -16px rgba(30,42,50,0.18);
-    --check-on-fill: #ffffff;
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    transition: background 0.3s ease, color 0.3s ease;
-  }
-  [data-theme="dark"] body {
-    background-image:
-      radial-gradient(circle at 10% 0%, rgba(111, 179, 214, 0.06) 0%, transparent 45%),
-      radial-gradient(circle at 100% 100%, rgba(220, 79, 79, 0.05) 0%, transparent 50%);
-  }
-  [data-theme="light"] body {
-    background-image:
-      radial-gradient(circle at 10% 0%, rgba(59, 107, 134, 0.05) 0%, transparent 45%),
-      radial-gradient(circle at 100% 100%, rgba(200, 58, 58, 0.04) 0%, transparent 50%);
-  }
-
-  /* ===== HEADER ===== */
-  header.hero {
-    padding: 56px 24px 32px;
-    text-align: center;
-    border-bottom: 1px solid var(--line);
-    background: linear-gradient(180deg, var(--paper) 0%, var(--bg) 100%);
-    position: relative;
-    overflow: hidden;
-  }
-  header.hero::before {
-    content: "";
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(135deg, transparent 40%, rgba(111, 179, 214, 0.04) 50%, transparent 60%);
-    pointer-events: none;
-  }
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: clamp(36px, 6vw, 56px);
-    line-height: 1.05;
-    margin: 0 0 14px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  h1 em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--glacier);
-  }
-  .subtitle {
-    color: var(--ink-soft);
-    font-size: 16px;
-    max-width: 620px;
-    margin: 0 auto;
-  }
-  .meta-line {
-    margin-top: 22px;
-    display: inline-flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-mute);
-    letter-spacing: 0.05em;
-  }
-  .meta-line span b { color: var(--ink); font-weight: 500; }
-
-  /* ===== PROGRESS STICKY ===== */
-  .progress-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .progress-track {
-    flex: 1;
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    overflow: hidden;
-    position: relative;
-    min-width: 60px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--glacier) 0%, var(--pine) 100%);
-    width: 0%;
-    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
-    border-radius: 3px;
-  }
-  [data-theme="dark"] .progress-fill {
-    box-shadow: 0 0 12px rgba(111, 179, 214, 0.3);
-  }
-  .progress-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-soft);
-    white-space: nowrap;
-    font-weight: 500;
-  }
-  .progress-text b { color: var(--ink); }
-
-  .toolbar { display: flex; gap: 6px; align-items: center; }
-
-  .icon-btn,
-  .reset-btn {
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    letter-spacing: 0.02em;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .icon-btn {
-    width: 32px; height: 32px;
-    padding: 0;
-  }
-  .icon-btn svg {
-    width: 16px; height: 16px;
-  }
-  .reset-btn { padding: 6px 12px; }
-
-  .icon-btn:hover,
-  .reset-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  /* Theme toggle: show only the right icon */
-  [data-theme="dark"] .icon-sun { display: inline-block; }
-  [data-theme="dark"] .icon-moon { display: none; }
-  [data-theme="light"] .icon-sun { display: none; }
-  [data-theme="light"] .icon-moon { display: inline-block; }
-
-  /* ===== MAIN ===== */
-  main {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 40px 24px 80px;
-  }
-
-  /* ===== SECTIONS ===== */
-  .section {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    margin-bottom: 24px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    transition: background 0.3s ease, border-color 0.3s ease;
-  }
-  .section-header {
-    padding: 20px 24px 16px;
-    border-bottom: 1px solid var(--line-soft);
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .section-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-mute);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-  }
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 22px;
-    margin: 0;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    flex: 1;
-  }
-  .section-count {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-mute);
-    background: var(--bg-2);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-weight: 500;
-    border: 1px solid var(--line);
-  }
-  .section-count.complete {
-    background: var(--glacier-soft);
-    color: var(--glacier);
-    border-color: var(--glacier);
-  }
-  .section-body { padding: 8px 24px 20px; }
-
-  /* ===== SUBGROUPS ===== */
-  .subgroup { margin-top: 14px; }
-  .subgroup-title {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    margin: 16px 0 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px dashed var(--line);
-  }
-  .subgroup-note {
-    font-size: 13px;
-    color: var(--ink-mute);
-    font-style: italic;
-    margin: 0 0 10px;
-  }
-
-  /* ===== ITEMS ===== */
-  .item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 10px 8px;
-    border-bottom: 1px solid transparent;
-    cursor: pointer;
-    user-select: none;
-    transition: background 0.15s;
-    border-radius: 6px;
-    margin: 0 -8px;
-  }
-  .item:hover { background: var(--bg-2); }
-  .item input[type="checkbox"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    border: 1.5px solid var(--line);
-    border-radius: 5px;
-    background: var(--bg);
-    cursor: pointer;
-    margin: 1px 0 0 0;
-    position: relative;
-    transition: all 0.2s;
-    flex-shrink: 0;
-  }
-  .item input[type="checkbox"]:hover {
-    border-color: var(--glacier);
-  }
-  .item input[type="checkbox"]:checked {
-    background: var(--glacier);
-    border-color: var(--glacier);
-  }
-  .item input[type="checkbox"]:checked::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    top: 2px;
-    width: 5px;
-    height: 10px;
-    border: solid var(--check-on-fill);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
-  .item-label {
-    flex: 1;
-    font-size: 15px;
-    color: var(--ink);
-    transition: all 0.25s;
-    line-height: 1.5;
-  }
-  .item-label .hint {
-    display: block;
-    font-size: 13px;
-    color: var(--ink-mute);
-    margin-top: 2px;
-    font-style: italic;
-  }
-  .item-label strong { color: var(--ink); font-weight: 600; }
-  .item.checked .item-label {
-    text-decoration: line-through;
-    text-decoration-thickness: 1.5px;
-    text-decoration-color: var(--done);
-    color: var(--done);
-    opacity: 0.7;
-  }
-  .item.checked .item-label .hint { color: var(--done); opacity: 0.85; }
-  .item.checked .item-label strong { color: var(--done); }
-
-  /* ===== CALLOUT ===== */
-  .callout {
-    background: var(--glacier-soft);
-    border-left: 3px solid var(--glacier);
-    padding: 14px 16px;
-    border-radius: 0 8px 8px 0;
-    margin: 14px 0;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-  .callout.warn {
-    background: var(--accent-soft);
-    border-left-color: var(--accent);
-  }
-  .callout b { color: var(--ink); }
-
-  /* ===== FOOTER ===== */
-  footer {
-    text-align: center;
-    padding: 32px 24px 48px;
-    color: var(--ink-mute);
-    font-size: 13px;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.05em;
-  }
-  footer .quote {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 18px;
-    color: var(--ink-soft);
-    max-width: 540px;
-    margin: 0 auto 20px;
-    line-height: 1.5;
-  }
-
-  /* Scrollbar dark */
-  [data-theme="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; }
-  [data-theme="dark"] ::-webkit-scrollbar-track { background: var(--bg); }
-  [data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 5px; }
-  [data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--ink-mute); }
-
-  ::selection { background: var(--glacier); color: var(--bg); }
-
-  /* ===== MOBILE ===== */
-  @media (max-width: 600px) {
-    header.hero { padding: 40px 18px 24px; }
-    main { padding: 24px 14px 60px; }
-    .section-header { padding: 16px 18px 12px; }
-    .section-body { padding: 6px 18px 16px; }
-    .progress-bar { padding: 10px 12px; gap: 8px; }
-    .progress-text { font-size: 11px; }
-    .reset-btn { padding: 6px 8px; font-size: 11px; }
-    .icon-btn { width: 30px; height: 30px; }
-    .item-label { font-size: 14px; }
-  }
-
-  /* ===== PRINT / PDF EXPORT ===== */
-  @media print {
-    /* Force light, printable look — independent of current theme */
-    :root, [data-theme="dark"], [data-theme="light"] {
-      --bg: #ffffff;
-      --bg-2: #f5f5f5;
-      --paper: #ffffff;
-      --ink: #000000;
-      --ink-soft: #333333;
-      --ink-mute: #666666;
-      --line: #cccccc;
-      --line-soft: #e5e5e5;
-      --glacier: #2a5670;
-      --glacier-soft: #eef4f7;
-      --accent: #b53030;
-      --accent-soft: #fbe9e9;
-      --pine: #2c4a2b;
-      --done: #999999;
-      --shadow: none;
-      --check-on-fill: #ffffff;
-    }
-    body {
-      background: #fff !important;
-      background-image: none !important;
-      color: #000;
-      font-size: 11pt;
-    }
-    .progress-bar,
-    .toolbar,
-    footer .quote {
-      display: none !important;
-    }
-    header.hero {
-      padding: 12pt 0 8pt;
-      border-bottom: 1.5pt solid #000;
-      background: none;
-      page-break-after: avoid;
-    }
-    header.hero::before { display: none; }
-    h1 { font-size: 24pt; margin-bottom: 6pt; color: #000 !important; }
-    h1 em { color: #2a5670 !important; }
-    .subtitle { font-size: 10pt; color: #333 !important; }
-    .meta-line { margin-top: 6pt; font-size: 9pt; }
-    main { padding: 12pt 0 0; max-width: 100%; }
-    .section {
-      box-shadow: none;
-      border: 1pt solid #999;
-      margin-bottom: 8pt;
-      page-break-inside: avoid;
-      border-radius: 4pt;
-    }
-    .section-header {
-      padding: 6pt 10pt 4pt;
-      page-break-after: avoid;
-    }
-    .section-title { font-size: 13pt; }
-    .section-body { padding: 4pt 10pt 6pt; }
-    .item {
-      padding: 3pt 0;
-      page-break-inside: avoid;
-    }
-    .item:hover { background: none; }
-    .item input[type="checkbox"] {
-      width: 12pt; height: 12pt; min-width: 12pt;
-      border: 1pt solid #000 !important;
-      background: #fff !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .item input[type="checkbox"]:checked {
-      background: #2a5670 !important;
-      border-color: #2a5670 !important;
-    }
-    .item input[type="checkbox"]:checked::after {
-      border-color: #fff !important;
-      left: 3pt; top: 0.5pt;
-      width: 4pt; height: 8pt;
-    }
-    .item-label { font-size: 10pt; color: #000 !important; }
-    .item-label .hint { font-size: 8.5pt; color: #555 !important; }
-    .item.checked .item-label { opacity: 1; color: #666 !important; }
-    .callout {
-      page-break-inside: avoid;
-      font-size: 9pt;
-      padding: 6pt 8pt;
-    }
-    footer {
-      padding: 8pt 0;
-      font-size: 8pt;
-    }
-    a { color: inherit; text-decoration: none; }
-    @page {
-      margin: 12mm 10mm;
-    }
-  }
-</style>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/kit/podpacer-kit.js" defer></script>
+<script src="/assets/js/checklist.js" defer></script>
 </head>
-<body>
+<body class="cl">
+<header class="pp-top">
+  <div class="wrap pp-top-in">
+    <a class="pp-brand brand" href="/">
+      <img class="brand-img" src="/assets/images/tmb.png" alt="" width="34" height="34" />
+      <span class="brand-txt"><span class="brand-eyebrow">Team Coudoux</span><span class="brand-title">Roadbook TMB</span></span>
+    </a>
+    <nav class="pp-nav" aria-label="Pages">
+      <a href="/">Roadbook</a>
+      <a href="/#bilan-du-tmb-juin-2026">Bilan</a>
+      <a href="/checklist.html" aria-current="page">Checklist</a>
+      <a href="/hebergements.html">Hébergements</a>
+    </nav>
+    <div class="pp-actions">
+      <span class="tmb-offline" data-tmb-offline title="Pas de réseau : pages lues depuis la copie enregistrée sur l&#39;appareil" hidden>Hors ligne</span>
+      <button class="pp-ib" type="button" data-pp-cmdk>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <kbd class="pp-kbd">Ctrl K</kbd>
+      </button>
+      <button class="pp-ib" type="button" data-pp-settings>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
 <header class="hero">
   <div class="eyebrow">Coudoux Team · TMB · Juin 2026</div>
@@ -542,30 +87,10 @@
   <div class="progress-text"><b id="progress-count">0</b> / <span id="progress-total">0</span> · <b id="progress-percent">0%</b></div>
   <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
   <div class="toolbar">
-    <button class="icon-btn" id="theme-toggle" title="Basculer thème clair/sombre" aria-label="Basculer thème">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <line x1="12" y1="2.5" x2="12" y2="5"/>
-        <line x1="12" y1="19" x2="12" y2="21.5"/>
-        <line x1="2.5" y1="12" x2="5" y2="12"/>
-        <line x1="19" y1="12" x2="21.5" y2="12"/>
-        <line x1="5.4" y1="5.4" x2="7.2" y2="7.2"/>
-        <line x1="16.8" y1="16.8" x2="18.6" y2="18.6"/>
-        <line x1="5.4" y1="18.6" x2="7.2" y2="16.8"/>
-        <line x1="16.8" y1="7.2" x2="18.6" y2="5.4"/>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
+    <button class="icon-btn" id="pdf-btn" type="button" title="Exporter en PDF (impression)" aria-label="Exporter en PDF (impression)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
     </button>
-    <button class="icon-btn" id="pdf-btn" title="Exporter en PDF (impression)" aria-label="Exporter PDF">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 9V3h12v6"/>
-        <path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
-        <rect x="6" y="14" width="12" height="8" rx="1"/>
-      </svg>
-    </button>
-    <button class="reset-btn" id="reset-btn">Reset</button>
+    <button class="reset-btn" id="reset-btn" type="button" data-confirm="Réinitialiser la checklist ?&#10;{n} item(s) coché(s) seront perdus.">Reset</button>
   </div>
 </div>
 
@@ -846,119 +371,15 @@
 
 </main>
 
-<footer>
+<footer class="cl-foot">
   <div class="quote">« La légèreté est une stratégie, pas une obsession. »</div>
   Team Coudoux · TMB Juin 2026 · Bon trek 🏔️
 </footer>
 
-<script>
-(function() {
-  'use strict';
-  const STORAGE_KEY = 'tmb-checklist-coudoux-v1';
-  const THEME_KEY = 'tmb-theme';
-
-  const checklist = document.getElementById('checklist');
-  const checkboxes = checklist.querySelectorAll('input[type="checkbox"]');
-  const progressFill = document.getElementById('progress-fill');
-  const progressCount = document.getElementById('progress-count');
-  const progressTotal = document.getElementById('progress-total');
-  const progressPercent = document.getElementById('progress-percent');
-  const resetBtn = document.getElementById('reset-btn');
-  const themeToggle = document.getElementById('theme-toggle');
-  const pdfBtn = document.getElementById('pdf-btn');
-
-  // ===== Theme toggle =====
-  function setTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-  }
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    setTheme(current === 'dark' ? 'light' : 'dark');
-  });
-
-  // ===== PDF export via native print (browser "Save as PDF") =====
-  pdfBtn.addEventListener('click', () => {
-    window.print();
-  });
-
-  // ===== Checklist state =====
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return {};
-      return JSON.parse(raw);
-    } catch (e) {
-      console.warn('TMB checklist: corrupted storage, resetting', e);
-      return {};
-    }
-  }
-
-  function saveState(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.error('TMB checklist: could not save', e);
-    }
-  }
-
-  let state = loadState();
-
-  function applyState() {
-    checkboxes.forEach(cb => {
-      const id = cb.dataset.id;
-      const checked = !!state[id];
-      cb.checked = checked;
-      cb.closest('.item').classList.toggle('checked', checked);
-    });
-    updateProgress();
-  }
-
-  function updateProgress() {
-    const total = checkboxes.length;
-    let done = 0;
-    checkboxes.forEach(cb => { if (cb.checked) done++; });
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-    progressFill.style.width = pct + '%';
-    progressCount.textContent = done;
-    progressTotal.textContent = total;
-    progressPercent.textContent = pct + '%';
-
-    document.querySelectorAll('.section').forEach(section => {
-      const boxes = section.querySelectorAll('input[type="checkbox"]');
-      const checked = section.querySelectorAll('input[type="checkbox"]:checked');
-      const badge = section.querySelector('[data-count]');
-      if (badge) {
-        badge.textContent = checked.length + ' / ' + boxes.length;
-        badge.classList.toggle('complete', checked.length === boxes.length && boxes.length > 0);
-      }
-    });
-  }
-
-  checkboxes.forEach(cb => {
-    cb.addEventListener('change', () => {
-      const id = cb.dataset.id;
-      if (cb.checked) state[id] = true;
-      else delete state[id];
-      saveState(state);
-      cb.closest('.item').classList.toggle('checked', cb.checked);
-      updateProgress();
-    });
-  });
-
-  resetBtn.addEventListener('click', () => {
-    const done = Object.keys(state).length;
-    if (done === 0) return;
-    const ok = confirm('Réinitialiser la checklist ?\n' + done + ' item(s) coché(s) seront perdus.');
-    if (!ok) return;
-    state = {};
-    saveState(state);
-    applyState();
-  });
-
-  applyState();
-})();
-</script>
-
+<footer class="wrap foot">
+  <span>Team Coudoux · Tour du Mont-Blanc, 14–18 juin 2026</span>
+  <span><a href="https://github.com/mjrgr/coudoux-tmb">source</a></span>
+  <div class="pp-sites" data-pp-sites><a href="https://podpacer.cc/">podpacer.cc</a> · <a href="https://me.podpacer.cc/">me.podpacer.cc</a> · <span class="pp-here">tmb.podpacer.cc</span></div>
+</footer>
 </body>
 </html>

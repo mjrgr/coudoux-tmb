@@ -1,0 +1,438 @@
+/* tmb.podpacer.cc — checklist interactive (checklist.html et ses traductions en/es/it).
+   Styles repris de la page d'origine ; les jetons (couleurs sombre/clair/auto, polices) viennent de
+   site.css, l'en-tête, les réglages et la palette du kit podpacer. Chargé après site.css. */
+body.cl { font-size: 15px; line-height: 1.55; }
+
+/* ===== HEADER ===== */
+header.hero {
+  padding: 56px 24px 32px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--bg) 100%);
+  position: relative;
+  overflow: hidden;
+}
+header.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(135deg, transparent 40%, rgba(111, 179, 214, 0.04) 50%, transparent 60%);
+  pointer-events: none;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--glacier);
+}
+.subtitle {
+  color: var(--ink-soft);
+  font-size: 16px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.meta-line {
+  margin-top: 22px;
+  display: inline-flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+}
+.meta-line span b { color: var(--ink); font-weight: 500; }
+
+/* ===== PROGRESS STICKY ===== */
+.progress-bar {
+  position: sticky;
+  top: var(--head-h);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  min-width: 60px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--glacier) 0%, var(--pine) 100%);
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-radius: 3px;
+}
+[data-theme="dark"] .progress-fill {
+  box-shadow: 0 0 12px rgba(111, 179, 214, 0.3);
+}
+.progress-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.progress-text b { color: var(--ink); }
+
+.toolbar { display: flex; gap: 6px; align-items: center; }
+
+.icon-btn,
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn {
+  width: 32px; height: 32px;
+  padding: 0;
+}
+.icon-btn svg {
+  width: 16px; height: 16px;
+}
+.reset-btn { padding: 6px 12px; }
+
+.icon-btn:hover,
+.reset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ===== MAIN ===== */
+main#checklist {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.section-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-mute);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1;
+}
+.section-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  background: var(--bg-2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+}
+.section-count.complete {
+  background: var(--glacier-soft);
+  color: var(--glacier);
+  border-color: var(--glacier);
+}
+.section-body { padding: 8px 24px 20px; }
+
+/* ===== SUBGROUPS ===== */
+.subgroup { margin-top: 14px; }
+.subgroup-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 16px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+}
+.subgroup-note {
+  font-size: 13px;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin: 0 0 10px;
+}
+
+/* ===== ITEMS ===== */
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+  border-radius: 6px;
+  margin: 0 -8px;
+}
+.item:hover { background: var(--bg-2); }
+.item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  cursor: pointer;
+  margin: 1px 0 0 0;
+  position: relative;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.item input[type="checkbox"]:hover {
+  border-color: var(--glacier);
+}
+.item input[type="checkbox"]:checked {
+  background: var(--glacier);
+  border-color: var(--glacier);
+}
+.item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--check-on-fill);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.item-label {
+  flex: 1;
+  font-size: 15px;
+  color: var(--ink);
+  transition: all 0.25s;
+  line-height: 1.5;
+}
+.item-label .hint {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-top: 2px;
+  font-style: italic;
+}
+.item-label strong { color: var(--ink); font-weight: 600; }
+.item.checked .item-label {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--done);
+  color: var(--done);
+  opacity: 0.7;
+}
+.item.checked .item-label .hint { color: var(--done); opacity: 0.85; }
+.item.checked .item-label strong { color: var(--done); }
+
+/* ===== CALLOUT ===== */
+.callout {
+  background: var(--glacier-soft);
+  border-left: 3px solid var(--glacier);
+  padding: 14px 16px;
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.callout.warn {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+.callout b { color: var(--ink); }
+
+/* ===== FOOTER ===== */
+.cl-foot {
+  text-align: center;
+  padding: 32px 24px 48px;
+  color: var(--ink-mute);
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+.cl-foot .quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 540px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  header.hero { padding: 40px 18px 24px; }
+  main#checklist { padding: 24px 16px 60px; }
+  .section-header { padding: 16px 18px 12px; }
+  .section-body { padding: 6px 18px 16px; }
+  .progress-bar { padding: 10px 12px; gap: 8px; }
+  .progress-text { font-size: 11px; }
+  .reset-btn { padding: 6px 8px; font-size: 11px; }
+  .icon-btn { width: 30px; height: 30px; }
+  .item-label { font-size: 14px; }
+}
+
+/* ===== PRINT / PDF EXPORT ===== */
+@media print {
+  /* Force light, printable look — independent of current theme */
+  :root, :root[data-theme] {
+    --bg: #ffffff;
+    --bg-2: #f5f5f5;
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-soft: #333333;
+    --ink-mute: #666666;
+    --line: #cccccc;
+    --line-soft: #e5e5e5;
+    --glacier: #2a5670;
+    --glacier-soft: #eef4f7;
+    --accent: #b53030;
+    --accent-soft: #fbe9e9;
+    --pine: #2c4a2b;
+    --done: #999999;
+    --shadow: none;
+    --check-on-fill: #ffffff;
+  }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000;
+    font-size: 11pt;
+  }
+  .pp-top,
+  .foot,
+  .tmb-offline,
+  .progress-bar,
+  .toolbar,
+  .cl-foot .quote {
+    display: none !important;
+  }
+  header.hero {
+    padding: 12pt 0 8pt;
+    border-bottom: 1.5pt solid #000;
+    background: none;
+    page-break-after: avoid;
+  }
+  header.hero::before { display: none; }
+  .hero h1 { font-size: 24pt; margin-bottom: 6pt; color: #000 !important; }
+  .hero h1 em { color: #2a5670 !important; }
+  .subtitle { font-size: 10pt; color: #333 !important; }
+  .meta-line { margin-top: 6pt; font-size: 9pt; }
+  main#checklist { padding: 12pt 0 0; max-width: 100%; }
+  .section {
+    box-shadow: none;
+    border: 1pt solid #999;
+    margin-bottom: 8pt;
+    page-break-inside: avoid;
+    border-radius: 4pt;
+  }
+  .section-header {
+    padding: 6pt 10pt 4pt;
+    page-break-after: avoid;
+  }
+  .section-title { font-size: 13pt; }
+  .section-body { padding: 4pt 10pt 6pt; }
+  .item {
+    padding: 3pt 0;
+    page-break-inside: avoid;
+  }
+  .item:hover { background: none; }
+  .item input[type="checkbox"] {
+    width: 12pt; height: 12pt; min-width: 12pt;
+    border: 1pt solid #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .item input[type="checkbox"]:checked {
+    background: #2a5670 !important;
+    border-color: #2a5670 !important;
+  }
+  .item input[type="checkbox"]:checked::after {
+    border-color: #fff !important;
+    left: 3pt; top: 0.5pt;
+    width: 4pt; height: 8pt;
+  }
+  .item-label { font-size: 10pt; color: #000 !important; }
+  .item-label .hint { font-size: 8.5pt; color: #555 !important; }
+  .item.checked .item-label { opacity: 1; color: #666 !important; }
+  .callout {
+    page-break-inside: avoid;
+    font-size: 9pt;
+    padding: 6pt 8pt;
+  }
+  .cl-foot {
+    padding: 8pt 0;
+    font-size: 8pt;
+  }
+  a { color: inherit; text-decoration: none; }
+  @page {
+    margin: 12mm 10mm;
+  }
+}
+
+/* Saut depuis la palette (Ctrl K) : la section s'arrête sous l'en-tête et la barre de progression */
+.cl .section { scroll-margin-top: calc(var(--head-h) + 64px); }

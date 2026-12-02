@@ -1,0 +1,12 @@
+{%- comment -%} Inclus depuis le contenu des pages (rendu avant le gabarit) : recalculer le contexte. {%- endcomment -%}
+{%- include ctx.html -%}
+<div class="progress-bar">
+  <div class="progress-text"><b id="progress-count">0</b> / <span id="progress-total">0</span> · <b id="progress-percent">0%</b></div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="toolbar">
+    <button class="icon-btn" id="pdf-btn" type="button" title="{{ tx.pdf }}" aria-label="{{ tx.pdf }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+    </button>
+    <button class="reset-btn" id="reset-btn" type="button" data-confirm="{{ tx.reset_confirm | escape }}">{{ tx.reset }}</button>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+# Libellés de l'habillage (en-tête, pied de page, palette, checklist) par langue.
+# Le contenu des pages, lui, vient des fichiers Markdown/HTML de chaque langue.
+# fr_urls : adresse des originaux français, qui n'ont pas de front matter (leur contenu ne doit pas changer) ;
+# les traductions déclarent lang / ref / permalink dans leur front matter et le gabarit les retrouve par ref.
+fr_urls:
+  home: /
+  hebergements: /hebergements.html
+  checklist: /checklist.html
+
+fr:
+  locale: fr_FR
+  base: ""
+  nav_label: Pages
+  nav_roadbook: Roadbook
+  nav_bilan: Bilan
+  nav_checklist: Checklist
+  nav_hebergements: Hébergements
+  footer: "Team Coudoux · Tour du Mont-Blanc, 14–18 juin 2026"
+  source: source
+  offline: Hors ligne
+  offline_title: "Pas de réseau : pages lues depuis la copie enregistrée sur l'appareil"
+  grp_pages: Pages
+  grp_stages: Étapes
+  grp_lodging: Hébergements
+  cmd_print: Imprimer / PDF
+  cmd_print_hint: Enregistrer la checklist en PDF
+  cmd_checklist_hint: Liste de matériel à cocher
+  cmd_lodging_hint: Refuges, gîtes et hôtels
+  cmd_roadbook_hint: Plan, étapes et bilan
+  cmd_bilan_hint: Le TMB réel, photos
+  pdf: Exporter en PDF (impression)
+  reset: Reset
+  reset_confirm: "Réinitialiser la checklist ?\n{n} item(s) coché(s) seront perdus."
+
+en:
+  locale: en_GB
+  base: /en
+  nav_label: Pages
+  nav_roadbook: Road book
+  nav_bilan: Recap
+  nav_checklist: Checklist
+  nav_hebergements: Accommodation
+  footer: "Team Coudoux · Tour du Mont-Blanc, 14–18 June 2026"
+  source: source
+  offline: Offline
+  offline_title: "No network: pages are read from the copy saved on this device"
+  grp_pages: Pages
+  grp_stages: Stages
+  grp_lodging: Accommodation
+  cmd_print: Print / PDF
+  cmd_print_hint: Save the checklist as a PDF
+  cmd_checklist_hint: Gear list to tick off
+  cmd_lodging_hint: Huts, gîtes and hotels
+  cmd_roadbook_hint: Plan, stages and recap
+  cmd_bilan_hint: The actual TMB, photos
+  pdf: Export as PDF (print)
+  reset: Reset
+  reset_confirm: "Reset the checklist?\n{n} checked item(s) will be lost."
+
+es:
+  locale: es_ES
+  base: /es
+  nav_label: Páginas
+  nav_roadbook: Libro de ruta
+  nav_bilan: Balance
+  nav_checklist: Checklist
+  nav_hebergements: Alojamientos
+  footer: "Team Coudoux · Tour del Mont Blanc, 14–18 de junio de 2026"
+  source: código
+  offline: Sin conexión
+  offline_title: "Sin red: las páginas se leen desde la copia guardada en el dispositivo"
+  grp_pages: Páginas
+  grp_stages: Etapas
+  grp_lodging: Alojamientos
+  cmd_print: Imprimir / PDF
+  cmd_print_hint: Guardar la checklist en PDF
+  cmd_checklist_hint: Lista de material para marcar
+  cmd_lodging_hint: Refugios, albergues y hoteles
+  cmd_roadbook_hint: Plan, etapas y balance
+  cmd_bilan_hint: El TMB real, fotos
+  pdf: Exportar a PDF (imprimir)
+  reset: Reiniciar
+  reset_confirm: "¿Reiniciar la checklist?\nSe perderán {n} elemento(s) marcado(s)."
+
+it:
+  locale: it_IT
+  base: /it
+  nav_label: Pagine
+  nav_roadbook: Roadbook
+  nav_bilan: Bilancio
+  nav_checklist: Checklist
+  nav_hebergements: Alloggi
+  footer: "Team Coudoux · Tour del Monte Bianco, 14–18 giugno 2026"
+  source: sorgente
+  offline: Offline
+  offline_title: "Nessuna rete: le pagine vengono lette dalla copia salvata sul dispositivo"
+  grp_pages: Pagine
+  grp_stages: Tappe
+  grp_lodging: Alloggi
+  cmd_print: Stampa / PDF
+  cmd_print_hint: Salva la checklist in PDF
+  cmd_checklist_hint: Lista del materiale da spuntare
+  cmd_lodging_hint: Rifugi, posti tappa e hotel
+  cmd_roadbook_hint: Piano, tappe e bilancio
+  cmd_bilan_hint: Il TMB reale, foto
+  pdf: Esporta in PDF (stampa)
+  reset: Azzera
+  reset_confirm: "Azzerare la checklist?\n{n} voce/i spuntata/e andranno perse."

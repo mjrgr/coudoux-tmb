@@ -1,5 +1,6 @@
 # Site Jekyll (GitHub Pages) : le contenu reste dans README.md, checklist.md et hebergements.md ;
-# seule la présentation vient de _layouts/default.html et assets/css/site.css.
+# seule la présentation vient de _layouts/, _includes/, assets/kit/ (socle commun podpacer) et assets/css/site.css.
+# Traductions : en/, es/, it/ (front matter lang / ref / permalink) ; hors ligne : sw.js + manifest.webmanifest.
 title: Roadbook TMB — Team Coudoux
 description: Tour du Mont-Blanc en 5 jours — le plan, le bilan réel et les photos de la Team Coudoux
 lang: fr
@@ -11,4 +12,6 @@ kramdown:
 
 exclude:
   - LICENSE
+  - assets/kit/README.md   # notice du kit (source : mjrgr/assets/kit), pas une page du site
+  - assets/kit/head.html    # recopié dans _includes/pp-head.html
   - documents-pdf/tmb.docx

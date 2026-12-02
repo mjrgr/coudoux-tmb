@@ -1,0 +1,14 @@
+{%- include ctx.html -%}
+<!doctype html>
+<html lang="{{ lang }}" data-theme="dark">
+<head>
+{% include head.html %}
+<link rel="stylesheet" href="/assets/css/checklist.css" />
+<script src="/assets/js/checklist.js" defer></script>
+</head>
+<body class="cl">
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+</body>
+</html>

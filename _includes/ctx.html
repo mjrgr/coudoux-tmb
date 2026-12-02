@@ -1,0 +1,18 @@
+{%- comment -%}
+  Contexte de la page : langue, libellés, référence commune aux traductions et adresses par langue.
+  Les originaux français (README.md, hebergements.md, checklist.html) n'ont pas de front matter :
+  on les reconnaît par leur adresse ; les traductions déclarent lang / ref / permalink.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign tx = site.data.i18n[lang] -%}
+{%- assign ref = page.ref -%}
+{%- unless ref -%}
+  {%- case page.url -%}
+    {%- when '/', '/index.html', '/README.html' -%}{%- assign ref = 'home' -%}
+    {%- when '/hebergements.html' -%}{%- assign ref = 'hebergements' -%}
+    {%- when '/checklist.html' -%}{%- assign ref = 'checklist' -%}
+  {%- endcase -%}
+{%- endunless -%}
+{%- assign alts = site.pages | where: "ref", ref -%}
+{%- capture lang_urls -%}{"fr":{{ site.data.i18n.fr_urls[ref] | jsonify }}{%- for p in alts -%},{{ p.lang | jsonify }}:{{ p.url | jsonify }}{%- endfor -%}}{%- endcapture -%}
+{%- assign base = tx.base -%}

@@ -1,0 +1,33 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+{% include pp-head.html %}
+{% seo %}
+<meta name="theme-color" content="#14181c" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" type="image/png" href="/assets/images/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+{%- if ref %}
+<link rel="alternate" hreflang="fr" href="{{ site.url }}{{ site.data.i18n.fr_urls[ref] }}" />
+{%- for p in alts %}
+<link rel="alternate" hreflang="{{ p.lang }}" href="{{ site.url }}{{ p.url }}" />
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.data.i18n.fr_urls[ref] }}" />
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/assets/kit/podpacer-kit.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+<script>
+  document.documentElement.classList.add('js');
+  // Contexte pour podpacer-kit (langue, traductions de la page) et pour site.js (libellés, palette)
+  window.PP_SITE = {
+    id: 'tmb', lang: {{ lang | jsonify }}, ref: {{ ref | default: '' | jsonify }}, base: {{ base | jsonify }},
+    urls: {{ lang_urls }}, t: {{ tx | jsonify }},
+    langUrl: function (l) { return this.urls[l] || null; },
+    commands: function () { return window.TMB && TMB.commands ? TMB.commands() : []; }
+  };
+</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/kit/podpacer-kit.js" defer></script>
