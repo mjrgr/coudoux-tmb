@@ -1,0 +1,14 @@
+# Site Jekyll (GitHub Pages) : le contenu reste dans README.md, checklist.md et hebergements.md ;
+# seule la présentation vient de _layouts/default.html et assets/css/site.css.
+title: Roadbook TMB — Team Coudoux
+description: Tour du Mont-Blanc en 5 jours — le plan, le bilan réel et les photos de la Team Coudoux
+lang: fr
+url: "https://tmb.podpacer.cc"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - LICENSE
+  - documents-pdf/tmb.docx
