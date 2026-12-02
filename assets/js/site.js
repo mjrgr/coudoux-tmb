@@ -48,7 +48,7 @@
       let id = 'h-' + slug(name.textContent);
       if (used[id]) id += '-' + (++used[id]); else used[id] = 1;
       if (!n.id) n.id = id;
-      lodging.push({ group: T.grp_lodging, label: clean(name.textContent), hint: section.replace(/[^\p{L}\p{N}]+$/u, ''), href: '#' + n.id, keywords: clean(n.textContent) });
+      lodging.push({ group: T.grp_lodging, label: clean(name.textContent), hint: section.split(/\s+:\s+|:\s/)[0].replace(/[^\p{L}\p{N})]+$/u, ''), href: '#' + n.id, keywords: clean(n.textContent) });
     });
     // Arrivée directe sur une ancre créée ici : le navigateur n'a pas pu s'y rendre avant ce script
     if (location.hash && location.hash.indexOf('#h-') === 0) {
